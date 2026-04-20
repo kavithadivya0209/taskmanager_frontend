@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster | Modern Task Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Auth Section -->
+        <section id="auth" class="auth-container">
+            <div class="glass-card">
+                <h1 id="auth-title">Welcome Back</h1>
+                <p id="auth-subtitle" style="color: var(--text-dim); margin-bottom: 2rem;">Please enter your details</p>
+                
+                <form id="auth-form">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required placeholder="Enter username">
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" id="auth-btn">Sign In</button>
+                </form>
+                
+                <div class="switch-auth">
+                    <span id="switch-text">Don't have an account?</span>
+                    <a href="#" id="switch-link">Sign up</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard">
+            <nav class="nav">
+                <h2>TaskMaster</h2>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span id="user-display" style="color: var(--text-dim)"></span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </nav>
+
+            <div class="task-form glass-card" style="max-width: 100%; padding: 1.5rem;">
+                <input type="text" id="task-name" placeholder="What needs to be done?">
+                <select id="task-status" style="padding: 0.75rem; border-radius: 12px; background: rgba(15, 23, 42, 0.6); color: white; border: 1px solid var(--glass-border);">
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button onclick="createTask()">Add Task</button>
+            </div>
+
+            <div id="task-list" class="task-list">
+                <!-- Tasks will appear here -->
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
